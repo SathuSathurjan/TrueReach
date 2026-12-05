@@ -13,6 +13,7 @@ import Card from '../../components/ui/Card';
 import StatCard from '../../components/ui/StatCard';
 import Alert from '../../components/ui/Alert';
 import Loading from '../../components/ui/Loading';
+import LiveBoardStatus from '../../components/LiveBoardStatus';
 
 function ResStatus({ status }) {
   const map = {
@@ -119,6 +120,8 @@ export default function Overview() {
             <StatCard label="Pending Approvals" value={pending.length} sub="Awaiting your review" icon={ClipboardList} from="#4F46E5" to="#818CF8" linkTo="/manager/approvals" />
             <StatCard label="Total Reservations" value={reservations.length} sub={`${approved.length} approved`} icon={CalendarClock} from="#8B5CF6" to="#A78BFA" linkTo="/manager/approvals" />
           </div>
+
+          <LiveBoardStatus />
 
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
             <Card title="Audience trend — last 14 days" className="lg:col-span-3">

@@ -54,13 +54,10 @@ exports.register = async (req, res) => {
       const normalizedCompanyName = typeof companyName === 'string' ? companyName.trim() : '';
       const normalizedCompanyEmail = typeof companyEmail === 'string' ? companyEmail.trim().toLowerCase() : '';
       const normalizedCompanyPhone = typeof companyPhone === 'string' ? companyPhone.trim() : '';
-      if (!normalizedCompanyName) {
-        return res.status(400).json({ message: 'Company name is required' });
-      }
-      if (!isValidEmail(normalizedCompanyEmail)) {
+      if (normalizedCompanyEmail && !isValidEmail(normalizedCompanyEmail)) {
         return res.status(400).json({ message: 'A valid company email is required' });
       }
-      if (!isValidPhone(normalizedCompanyPhone)) {
+      if (normalizedCompanyPhone && !isValidPhone(normalizedCompanyPhone)) {
         return res.status(400).json({ message: 'A valid company phone number is required' });
       }
       advertiserDetails = {

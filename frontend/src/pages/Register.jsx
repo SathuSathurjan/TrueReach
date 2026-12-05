@@ -90,9 +90,9 @@ export default function Register() {
             <Input label="Mobile number" type="tel" name="phone" value={form.phone} onChange={handleChange} required />
             {form.role === 'advertiser' && (
               <>
-                <Input label="Company name" name="companyName" value={form.companyName} onChange={handleChange} required />
-                <Input label="Company email" type="email" name="companyEmail" value={form.companyEmail} onChange={handleChange} required />
-                <Input label="Company phone" type="tel" name="companyPhone" value={form.companyPhone} onChange={handleChange} required />
+                <Input label="Company name (optional)" name="companyName" value={form.companyName} onChange={handleChange} />
+                <Input label="Company email (optional)" type="email" name="companyEmail" value={form.companyEmail} onChange={handleChange} />
+                <Input label="Company phone (optional)" type="tel" name="companyPhone" value={form.companyPhone} onChange={handleChange} />
               </>
             )}
             <Input label="Password" type="password" name="password" value={form.password} onChange={handleChange} required />

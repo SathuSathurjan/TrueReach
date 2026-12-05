@@ -11,6 +11,7 @@ import Card from '../../components/ui/Card';
 import StatCard from '../../components/ui/StatCard';
 import Alert from '../../components/ui/Alert';
 import Loading from '../../components/ui/Loading';
+import LiveBoardStatus from '../../components/LiveBoardStatus';
 
 export default function Overview() {
   const [cities, setCities] = useState([]);
@@ -105,6 +106,8 @@ export default function Overview() {
               linkTo="/admin/reservations?status=pending"
             />
           </div>
+
+          <LiveBoardStatus />
 
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
             <Card title="Network audience reach (14 days)" className="lg:col-span-2">

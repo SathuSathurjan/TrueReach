@@ -107,7 +107,21 @@ const rand = () => Math.floor(Math.random() * 1000000);
     role: 'advertiser',
     phone: '+94770000003',
   });
-  check('Advertiser registration requires company details', missingCompanyAdvertiser.status === 400);
+  check(
+    'Advertiser can register without company details',
+    missingCompanyAdvertiser.status === 201 &&
+      Boolean(missingCompanyAdvertiser.data?.token) &&
+      missingCompanyAdvertiser.data?.companyName === ''
+  );
+  const invalidCompanyEmailAdvertiser = await req('POST', '/auth/register', {
+    name: 'Advertiser With Invalid Company Email',
+    email: `advertiser_invalid_company_email${suffix}@truereach.test`,
+    password: '123456',
+    role: 'advertiser',
+    phone: '+94770000006',
+    companyEmail: 'not-an-email',
+  });
+  check('Invalid optional company email is rejected', invalidCompanyEmailAdvertiser.status === 400);
   const r3 = await req('POST', '/auth/register', {
     name: 'Advertiser One',
     email: advertiserEmail,

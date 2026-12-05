@@ -55,3 +55,13 @@ class ApiClient:
                 print(f"[{payload['timestamp']}] Report failed ({resp.status_code}): {resp.text}")
         except requests.RequestException as e:
             print(f"Network error while reporting impression: {e}")
+
+        try:
+            requests.post(
+                f"{self.base_url}/counts",
+                json=payload,
+                headers=headers,
+                timeout=10,
+            )
+        except requests.RequestException as e:
+            print(f"Network error while publishing live counts: {e}")
